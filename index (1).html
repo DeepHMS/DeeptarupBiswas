@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deeptarup Biswas website preview</title>
+<meta name="claude:search" content="A clickable preview of a personal academic website for a proteomics and neuroscience researcher. Five tabs (Home, Research, Teaching, Publications, Gallery) on a clean white page with serif headings, a blue accent, a vertical academic timeline and a photo slider. Similar to a faculty or postdoc homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--soft:#f4f6fb;--ink:#14110f;--mute:#5b5f6b;--line:#e3e6ee;--acc:#1d3fb8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(26px,3.4vw,34px);margin-top:1.4em}h3{font-size:20px}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.note{background:#fff7d6;color:#4a3b00;font-size:13px;text-align:center;padding:6px 16px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px max(5vw,16px)}
+.brand{font-family:Spectral,Georgia,serif;font-size:21px;font-weight:600;color:var(--ink);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{padding:10px 14px;border-radius:6px;text-decoration:none;color:var(--ink);font-weight:500;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{background:var(--acc);color:var(--bg)}
+nav a:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+section.page{display:none}section.page.on{display:block}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.role{font-size:18px;color:var(--mute);margin:0 0 1em}
+.photo{aspect-ratio:4/5;border-radius:10px;background:var(--soft);border:1px dashed var(--line);display:grid;place-items:center;text-align:center;color:var(--mute);font-size:14px;position:relative;overflow:hidden}
+.photo svg{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.photo span{position:relative;background:var(--bg);padding:6px 10px;border-radius:6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--acc);border-radius:6px;text-decoration:none;font-weight:500;font-size:15px}
+.btn.p{background:var(--acc);color:var(--bg)}
+.vision{border-left:3px solid var(--acc);padding:4px 0 4px 18px;font-family:Spectral,Georgia,serif;font-size:20px;line-height:1.4;margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;background:var(--soft)}
+.stats div{padding:22px 20px}
+.stats b{display:block;font-family:Spectral,Georgia,serif;font-size:40px;line-height:1;color:var(--acc)}
+.stats span{color:var(--mute);font-size:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+ul.list{list-style:none;padding:0;margin:0}
+ul.list li{padding:12px 0;border-bottom:1px solid var(--line)}
+time,.yr{color:var(--mute);font-size:14px;display:inline-block;min-width:76px;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:var(--soft);border-radius:8px;padding:18px 20px}
+.card h3{margin-bottom:.3em}.card p{margin:0;color:var(--mute);font-size:15px}
+.tag{display:inline-block;font-size:13px;color:var(--acc);margin-bottom:6px}
+ul.pubs{padding-left:1.2em}ul.pubs li{margin-bottom:14px;padding-left:4px}
+.pubs .t{font-weight:600}.pubs .j{font-style:italic}
+.small{font-size:14px;color:var(--mute)}
+.edit{font-size:13px;color:var(--mute);border:1px dashed var(--line);border-radius:6px;padding:8px 12px;margin-top:24px}
+footer{background:var(--soft);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer a{margin-right:16px}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.photo{max-width:260px}}
+
+.main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.main h2:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.chips li{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+.tl{background:var(--soft);border-radius:10px;padding:22px 22px 8px}
+.tl ol{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--acc)}
+.tl ol>li{position:relative;padding:0 0 24px}
+.tl ol>li::before{content:"";position:absolute;left:-31px;top:4px;width:16px;height:16px;box-sizing:border-box;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.tl ol>li.now::before{background:var(--acc)}
+.tl .yr{display:block;min-width:0}
+.tl b{display:block;font-family:Spectral,Georgia,serif;font-size:18px;line-height:1.2}
+.tl .at{font-size:14px;color:var(--mute)}
+.tl ul{margin:6px 0 0;padding-left:18px;font-size:14px}.tl ul li{margin-bottom:3px}.tl .ppl{font-size:14px;margin-top:6px}
+ul.pts{padding-left:1.2em}ul.pts li{margin-bottom:8px}
+.rows{list-style:none;padding:0;margin:0}
+.rows li{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:4px 20px;padding:14px 0;border-bottom:1px solid var(--line)}
+.rows b{font-family:Spectral,Georgia,serif;font-size:18px}.rows small{display:block;color:var(--mute);font-size:13px}
+.media{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.media figure,.gal figure{margin:0}
+.ph{aspect-ratio:4/3;background:var(--soft);border:1px dashed var(--line);border-radius:8px;display:grid;place-items:center;color:var(--mute);font-size:13px;text-align:center;padding:8px}
+.media figcaption,.gal figcaption{font-size:14px;margin-top:8px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.tl{position:static}}
+@media(max-width:560px){.rows li{grid-template-columns:minmax(0,1fr)}}
+
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo.real{border:0}
+.ico{width:16px;height:16px;vertical-align:-2px;margin-left:6px}
+h2 .ico{width:20px;height:20px}
+.sw{list-style:none;padding:0;margin:0}
+.sw li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.sw img.logo{object-fit:contain;background:#fff;border:1px solid var(--line);padding:4px}.logo{width:56px;height:56px;border-radius:10px;background:var(--soft);border:1px dashed var(--line);display:grid;place-items:center;font:600 15px Spectral,Georgia,serif;color:var(--acc)}
+.sw b{font-family:Spectral,Georgia,serif;font-size:18px}.sw small{color:var(--mute);font-size:13px;margin-left:8px}
+.sw p{margin:2px 0 0;font-size:15px}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;background:var(--soft)}
+td.todo{color:var(--mute);font-style:italic}
+.slider{position:relative}.side{display:grid;gap:20px}.poster{display:block;border-radius:10px;overflow:hidden;text-decoration:none;border:1px solid var(--line)}.poster img{display:block;width:100%;height:auto}.poster span{display:block;padding:10px 14px;font-size:14px;font-weight:500;background:var(--soft)}.sw a.tn{color:var(--ink);text-decoration:none}.sw a.tn:hover{color:var(--acc);text-decoration:underline}.sw li>a:hover .logo{box-shadow:0 0 0 2px var(--acc)}.rs{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}.rs p{max-width:72ch}.glance{background:var(--soft);border-radius:10px;padding:22px 24px}.glance h3{margin:0 0 12px}.glance div{padding:12px 0;border-top:1px solid var(--line)}.glance b{display:block;font:600 34px/1 Spectral,Georgia,serif;color:var(--acc)}.glance span{font-size:14px;color:var(--mute)}@media(max-width:860px){.rs{grid-template-columns:minmax(0,1fr)}}.yrh h3{margin:28px 0 10px;color:var(--acc)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;border-radius:12px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;margin:0;position:relative}
+.slide .ph{aspect-ratio:16/7;border-radius:0;border:0}
+.slide figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 18px;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff;font-size:15px}
+.arrows{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.arrows button{min-width:44px;min-height:44px;border-radius:50%;border:1px solid var(--acc);background:var(--bg);color:var(--acc);font-size:20px;cursor:pointer}
+.dots{display:flex;gap:6px;align-items:center}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--acc)}
+footer .wrap{align-items:flex-start}
+footer h3{font-size:17px;margin-bottom:6px}
+footer p{margin:0 0 4px;font-size:15px}
+footer .fl a{display:inline-block;margin:0 14px 6px 0}
+@media(max-width:560px){.sw li{grid-template-columns:48px minmax(0,1fr)}.sw li>a{grid-column:2}.logo{width:48px;height:48px}}
+</style>
+</head>
+<body>
+<div class="note">Preview only, not published. Dashed grey boxes mark photos, logos and links still to come.</div>
+<header><div class="wrap">
+  <a class="brand" href="#home">Deeptarup Biswas, Ph.D.</a>
+  <nav id="nav">
+    <a href="#home">Home</a><a href="#research">Research</a><a href="#teaching">Teaching</a><a href="#publications">Publications</a><a href="#gallery">Gallery</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="page" id="p-home">
+  <div class="band"><div class="wrap hero">
+    <div>
+      <h1>Deeptarup Biswas, Ph.D.</h1>
+      <p class="role">Postdoctoral Research Fellow, F.M. Kirby Neurobiology Center<br>Boston Children's Hospital &amp; Harvard Medical School</p>
+      <p>My research sits at the intersection of clinical neurobiology, single-cell omics and big data analytics. I develop peptide panels that classify disease conditions and support high-throughput diagnostics in healthcare.</p>
+      <p>During my Ph.D., I identified a peptide assay for high-grade meningioma, now patented in collaboration with Tata Memorial Hospital, Mumbai. At Boston Children's Hospital, I am developing peptidoform assays under FLEXI-Assay, a patented technology, for Alzheimer's and Parkinson's disease in both brain tissue and single cells.</p>
+      <p class="vision">Vision: affordable, low-input, robust, patient-centered diagnosis through peptide assays.</p>
+      <div class="btns">
+        <a class="btn" href="https://www.linkedin.com/in/deeptarup-biswas-039825178/">LinkedIn</a>
+        <a class="btn" href="https://connects.catalyst.harvard.edu/Profiles/display/Person/218883">Harvard Catalyst</a>
+        <a class="btn" href="https://orcid.org/0000-0002-5422-0303">ORCID</a>
+        <a class="btn" href="https://scholar.google.com/citations?hl=en&amp;user=-JgxRKIAAAAJ">Google Scholar</a>
+        <a class="btn" href="https://github.com/DeepHMS">GitHub</a>
+        <a class="btn p" href="#home">Download CV</a>
+      </div>
+    </div>
+    <div class="photo real"><img src="assets/headshot.jpg" alt="Deeptarup Biswas"></div>
+  </div></div>
+
+  <div class="band" style="padding-top:0"><div class="wrap main">
+    <div>
+      <h2>Expertise</h2>
+      <ul class="chips" id="kw"></ul>
+      <h2>Mass spectrometry platforms and facility leadership</h2>
+      <p class="small" style="margin-top:-6px">9+ years of facility leadership: operations, assay development and platform lead.</p>
+      <ul class="list" id="ms"></ul>
+      <h2>Major contributions</h2>
+      <h3>Postdoctoral research</h3>
+      <ul class="pts" id="rpd"></ul>
+      <h3>Ph.D. research</h3>
+      <ul class="pts" id="rphd"></ul>
+      <h2>Honors and awards</h2>
+      <ul class="list" id="awards"></ul>
+    </div>
+    <div class="side"><aside class="tl">
+      <h2 style="margin:0 0 18px;font-size:24px">Academic timeline</h2>
+      <ol id="tl"></ol>
+    </aside>
+    <a class="poster" href="https://www.brainprot.org/"><img src="assets/brainprot-poster.jpg" alt="BrainProt poster: an integrative and simplified omics-based knowledgebase about the human brain and its associated diseases"><span>BrainProt: explore the knowledgebase</span></a></div>
+  </div></div>
+</section>
+
+<section class="page" id="p-research">
+  <div class="band"><div class="wrap">
+    <h1>Research</h1>
+    <div class="rs"><div>
+      <p>My research follows peptides from discovery to diagnosis in brain disease. It began with mapping the human brain proteome across regions and hemispheres, and bringing those data together in BrainProt, an open knowledgebase for brain disorders.</p>
+      <p>Building on that map, I developed targeted peptide assays that separate high-grade from low-grade meningioma in serum and tissue. They were validated on more than 200 patients and are now patented.</p>
+      <p>At Boston Children's Hospital, I am taking the same approach to neurodegeneration. I map peptidoforms and post-translational modifications in Alzheimer's and Parkinson's disease, in brain tissue and down to single cells. Alongside the lab work, I build open software so other labs can repeat each step, from spectral library design to single-cell analysis.</p>
+    </div>
+    <aside class="glance">
+      <h3>At a glance</h3>
+      <div><b>200+</b><span>patients in meningioma assay validation</span></div>
+      <div><b>2</b><span>granted patents, 2 more filed</span></div>
+      <div><b>10</b><span>open tools and databases</span></div>
+      <div><b>23</b><span>peer-reviewed publications</span></div>
+    </aside></div>
+    <h2>Software, tools and databases</h2>
+    <ul class="sw" id="tools"></ul>
+    <div class="two">
+      <div><h2>Patents and IP <a href="#research" title="Certificates (Google Drive folder, link to add)" aria-label="Patent certificates folder"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></a></h2><ul class="list" id="ip"></ul></div>
+      <div><h2>Collaborations</h2><ul class="list" id="collab"></ul></div>
+    </div>
+    <h2>In the media</h2>
+    <div class="media" id="media"></div>
+  </div></div>
+</section>
+
+<section class="page" id="p-teaching">
+  <div class="band"><div class="wrap">
+    <h1>Teaching and mentorship</h1>
+    <h2>Teaching</h2>
+    <ul class="list" id="teach"></ul>
+    <h2>Online teaching</h2>
+    <ul class="list" id="online"></ul>
+    <h2>Mentorship</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Student</th><th>Dates</th><th>Project</th><th>Program</th></tr></thead>
+      <tbody id="mentor"></tbody>
+    </table></div>
+    <p class="small">Rows in italics are slots for the names, dates and projects you will send.</p>
+  </div></div>
+</section>
+
+<section class="page" id="p-publications">
+  <div class="band"><div class="wrap">
+    <h1>Publications</h1>
+    <p>All publications and preprints, newest first. Also on
+      <a href="https://www.ncbi.nlm.nih.gov/myncbi/deeptarup.biswas.3/bibliography/public/">NCBI bibliography</a> · <a href="https://orcid.org/0000-0002-5422-0303">ORCID</a> · <a href="https://scholar.google.com/citations?hl=en&amp;user=-JgxRKIAAAAJ">Google Scholar</a></p>
+    <ul id="pubs" style="list-style:none;padding:0"></ul>
+    <h2>Selected talks and conferences</h2>
+    <ul class="list" id="talks"></ul>
+    <h2>Peer review</h2>
+    <p>12 manuscripts reviewed for 11 journals. Review records are verified on <a href="https://orcid.org/0000-0002-5422-0303">ORCID</a>.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Journal</th><th>Year</th><th>Certificate</th></tr></thead>
+      <tbody id="rev"></tbody>
+    </table></div>
+  </div></div>
+</section>
+
+<section class="page" id="p-gallery">
+  <div class="band"><div class="wrap">
+    <h1>Gallery</h1>
+    <div class="slider">
+      <div class="track" id="track"></div>
+      <div class="arrows"><button id="prev" aria-label="Previous photo">‹</button><div class="dots" id="dots"></div><button id="next" aria-label="Next photo">›</button></div>
+    </div>
+    <h2>More photos</h2>
+    <div class="gal" id="gal"></div>
+  </div></div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <div>
+    <h3>Deeptarup Biswas, Ph.D.</h3>
+    <p>F.M. Kirby Neurobiology Center, Boston Children's Hospital</p>
+    <p>Harvard Medical School, Boston, MA, USA</p>
+    <p>Email: <a href="mailto:deeptarup.biswas@childrens.harvard.edu">deeptarup.biswas@childrens.harvard.edu</a></p>
+  </div>
+  <div class="fl">
+    <h3>Profiles</h3>
+    <a href="https://www.linkedin.com/in/deeptarup-biswas-039825178/">LinkedIn</a><a href="https://connects.catalyst.harvard.edu/Profiles/display/Person/218883">Harvard Catalyst</a><a href="https://orcid.org/0000-0002-5422-0303">ORCID</a><a href="https://scholar.google.com/citations?hl=en&amp;user=-JgxRKIAAAAJ">Google Scholar</a><a href="https://github.com/DeepHMS">GitHub</a><a href="https://www.ncbi.nlm.nih.gov/myncbi/deeptarup.biswas.3/bibliography/public/">NCBI bibliography</a>
+  </div>
+</div></footer>
+<script>
+{
+const set=(id,h)=>{document.getElementById(id).innerHTML=h};
+const li=(a)=>a.map(([y,t])=>`<li><span class="yr">${y}</span> ${t}</li>`).join('');
+const pts=(a)=>a.map(t=>`<li>${t}</li>`).join('');
+set('kw',pts(['Single-cell proteomics','Clinical proteomics','Targeted peptide assays (P³)','Mass spectrometry','Biomarker discovery','Neurodegeneration','Brain tumors','Multi-omics integration','Big data analytics','Python and R','Bioinformatics pipelines','Machine learning']));
+set('ms',li([
+ ['2024 to now','Bruker timsTOF Ultra / Ultra2, Steen MS Facility, Boston'],
+ ['2021 to 2022','Thermo TSQ Altis and Orbitrap Fusion, IIT Bombay'],
+ ['2019 to 2023','Thermo Q Exactive Orbitrap, IIT Bombay'],
+ ['2017 to 2018','Bruker UHR-QqTOF, SRM-DBT Facility, Chennai']]));
+set('rpd',pts([
+ 'Established a one-pot single-cell proteomics pipeline for brain, thymus and iPSC-derived cells, and built the FLEXICell-Analyst software.',
+ 'Developed FLEXI-fold to map post-translational modifications onto 3D protein structures (released at ASMS 2026).',
+ 'Co-developed an alpha-synuclein quantification assay with support from The Michael J. Fox Foundation.',
+ 'Building a post-translational modification map of tauopathies and synucleinopathies.']));
+set('rphd',pts([
+ 'Developed BrainProt, the first human brain disease knowledgebase of its kind developed in India.',
+ 'Explored the cross-talk between brain tumors and neurodegenerative diseases: how peptidoforms talk.',
+ 'Built 10-minute mass spectrometry assays for brain tumors, validated on serum and biopsy tissue.',
+ 'Developed mass spectrometry assays for COVID-19 severity, contributing to the fight against the pandemic.',
+ 'Co-authored the first pituitary proteome map, built on an Indian sample cohort.']));
+set('awards',li([
+ ['2025','NextGen Accelerator Grant for Single-Cell Proteomics, USA'],
+ ['2024','Dr. Gargi Vishnoi Memorial Award for Best Ph.D. Thesis'],
+ ['2024','Teaching Assistant Recognition Award, NPTEL MOOC'],
+ ['2023','Inter-IIT Scientific Conclave, first position (Gold Medal)'],
+ ['2023','Institute of Eminence Travel Grant'],
+ ['2022','DST-SERB International Travel Grant'],
+ ['2021','Certificate of Appreciation, contribution in the fight against COVID-19'],
+ ['2018','Qualified National Eligibility Test for Assistant Professorship']]));
+const A=(n,u)=>`<a href="${u}">${n}</a>`;
+const T=[
+ ['Apr 2024 to now','Postdoctoral Research Fellow','Boston Children\'s Hospital, Harvard Medical School · Steen Lab',
+  ['Established a single-cell proteomics pipeline (FLEXICell pipeline)','NextGen Accelerator Grant, 2025','Developing FLEXI assays for high-throughput grade stratification in Alzheimer\'s and Parkinson\'s disease'],
+  'PI: '+A('Prof. Judith Steen','https://brain.harvard.edu/?people=judith-steen'),1],
+ ['Nov 2023 to Feb 2024','Postdoctoral Researcher','IIT Bombay · Proteomics Lab',
+  ['Developed AlphaCross-XL for cross-linking mass spectrometry'],
+  'PI: '+A('Prof. Sanjeeva Srivastava','https://www.bio.iitb.ac.in/faculty/srivastava-s/'),0],
+ ['2019 to 2024','Ph.D., Biosciences and Bioengineering','IIT Bombay · CSIR-UGC Fellow',
+  ['Coursework CGPA 9.0/10','Best Ph.D. Thesis Award, 2024','Thesis: peptide assay development and large-scale integrated omics analysis of meningioma'],
+  'PI: '+A('Prof. Sanjeeva Srivastava','https://www.bio.iitb.ac.in/faculty/srivastava-s/')+'<br>Co-PI: '+A('Dr. Aliasgar Moiyadi','https://actrec.gov.in/dr-aliasgar-moiyadi')+'<br>External supervisor: '+A('Prof. Graham Ball','https://scholar.google.com/citations?user=iK-480YAAAAJ&hl=en')+'<br>Research progress committee: '+A('Prof. Rahul Purwar','https://www.bio.iitb.ac.in/faculty/purwar-r/')+', '+A('Prof. Prasenjit Bhaumik','https://www.bio.iitb.ac.in/faculty/bhaumik-p/'),0],
+ ['2017 to 2018','PG Diploma, Advanced Life Sciences Technologies','SRM-DBT Platform, Chennai',
+  ['First class with distinction, CGPA 8.8/10, Rank 1','Project: protein and metabolite biomarkers for UPJO patients'],
+  'PI: '+A('Prof. M. Vairamani','https://fellows.ias.ac.in/profile/v/FL2000026'),0],
+ ['2015 to 2017','M.Sc. Biotechnology','Pondicherry University',
+  ['First class with distinction, CGPA 9.3/10'],'',0]];
+set('tl',T.map(([y,r,at,h,ppl,now])=>`<li class="${now?'now':''}"><span class="yr">${y}</span><b>${r}</b><span class="at">${at}</span><ul>${pts(h)}</ul>${ppl?`<div class="ppl">${ppl}</div>`:''}</li>`).join(''));
+const LINK='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>';
+const SW=[
+ ['assets/logos/brainprot.png','BrainProt v3.0','2021 to now','https://www.brainprot.org/','An integrative and simplified omics-based knowledgebase about the human brain and its associated diseases.'],
+ ['assets/logos/flexplodia.png','FLEXploDIA','2026','https://github.com/DeepHMS/FLEXploDIA','A protein-focused tool for exploring spectral libraries at the peptidoform level to design and validate dia-PASEF methods. It profiles large libraries, maps PTM peptidoforms in the ion-mobility and m/z space, builds Diagonal and Slice PASEF windows, and checks their recovery.'],
+ ['assets/logos/flexicell-analyst.jpg','FLEXICell-Analyst','2026','https://deepbiswas-flexicell-analyst.hf.space/','A browser-based platform for single-cell proteomics: QC, normalisation, imputation, batch correction, clustering, cell-type markers, differential testing with peptide support, and biomarker panels. Its Clustome module compares single-cell transcriptomes and proteomes. No installation needed.'],
+ ['FF','FLEXI-fold','2026','','A robust, synchronized multi-condition tool for mapping quantitative proteomics and post-translational modifications onto 3D structural models. Presented at ASMS 2026; invention disclosure approved at Boston Children\'s Hospital. Public link coming soon.'],
+ ['assets/logos/sci-hunter.png','Sci-Hunter (SHoDH)','2025','https://deepbiswas-sci-hunter.hf.space/','An open-access, customizable literature mining tool. It queries PubMed with multiple keywords, extracts relevant manuscripts, and uses text matching to find user-defined features.'],
+ ['assets/logos/scp-analyst.png','SCP-Analyst','2025','https://deepbiswas-scp-analyst-v1.hf.space/','An interactive, end-to-end dashboard for single-cell proteomics, from raw data assessment to feature extraction. It brings kNN imputation, TIC normalization, multi-group UMAP and PCA projections, and PLS-DA into one researcher-friendly platform.'],
+ ['AX','AlphaCross-XL','2025','https://www.mcponline.org/article/S1535-9476(25)00156-2/fulltext','An open-source Python and Google Colab tool that automates proteome-scale mapping of cross-linking mass spectrometry (XL-MS) peptides onto 3D protein structures. Developed by researchers at UCSF and IIT Bombay.'],
+ ['assets/logos/spark.png','SPARK','2023','https://deepbiswas-spark.hf.space/','A lightweight Python toolkit that bridges classic PDB files with modern AI structure models. It converts mmCIF and JSON to PDB, parses coordinate data, and runs high-precision structural alignments to compare multiple models of the same protein.'],
+ ['assets/logos/peptos.png','Peptos','2023 to now','https://peptos.brainprot.org/','A BrainProt Community project, running since 2023, that catalogues the brain proteome one protein at a time with the help of a peptide agent.'],
+ ['assets/logos/ibpm.png','IBPM','2021','https://pubmed.ncbi.nlm.nih.gov/34714085/','The Inter-Hemispheric Brain Proteome Map supports research on hemisphere dominance, lateralization and the onset of brain disorders. Users can search protein expression, peptides and phosphosites (PhosphoMap). It complements the HUPO Human Brain Proteome Project and is now part of BrainProt.']];
+set('tools',SW.map(([l,n,d,u,x])=>{const lg=l.includes('.')?`<img class="logo" src="${l}" alt="${n} logo">`:`<div class="logo" title="Logo to add">${l}</div>`;return `<li>${u?`<a href="${u}" aria-label="Open ${n}">${lg}</a>`:lg}<div>${u?`<a class="tn" href="${u}"><b>${n}</b></a>`:`<b>${n}</b>`}<small>${d}</small><p>${x}</p></div>${u?`<a class="btn" href="${u}">Visit ${LINK}</a>`:'<span class="small">Coming soon</span>'}</li>`}).join(''));
+set('ip',li([
+ ['2026','Invention disclosure: FLEXploDIA, a closed-loop platform for peptidoform-level spectral library exploration, target-specific PASEF method design and post-acquisition validation (Boston Children\'s Hospital, approved)'],
+ ['2026','Invention disclosure: FLEXIFold, a robust and synchronized multi-condition tool for mapping quantitative proteomics and PTMs onto 3D structural models (Boston Children\'s Hospital, approved)'],
+ ['2026','Patent 585010: Kit for detection of Sonic Hedgehog medulloblastoma (granted)'],
+ ['2025','Patent 567500: Classification of high- and low-grade meningioma (granted)'],
+ ['2025','Copyright: Biomarker Multi-Score (BMS) Integration Pipeline'],
+ ['2025','Copyright: AlphaCross-XL software'],
+ ['Filed','Proteomics-based coronavirus detection; meningioma subtype prognosis']]));
+set('collab',li([
+ ['2024 to now','The Michael J. Fox Foundation: alpha-synuclein assay'],
+ ['2025 to now','Dr. Shaojun Tang, VCU: foundation models for tauopathy peptides'],
+ ['2023 to 2025','UCSF: proteome-scale cross-link mapping'],
+ ['2020 to 2023','Human Brain Proteome Project: interhemispheric brain map'],
+ ['2020 to 2022','Bill & Melinda Gates Foundation; ICMR/DST COVID-19 biomarkers']]));
+const fig=(a)=>a.map(([c,p])=>`<figure><div class="ph">${p}</div><figcaption>${c}</figcaption></figure>`).join('');
+set('media',fig([
+ ['BrainProt launch: IIT Bombay, The Economic Times, NDTV','Your photo or news clipping'],
+ ['Meningioma research in The Times of India','Your photo or news clipping'],
+ ['NPTEL success story: from learner to mentor','Your photo or news clipping'],
+ ['BrainProt and KCDH train 47 B.Tech and M.Tech students','Your photo or news clipping']]));
+set('teach',li([
+ ['2023 to 2024','Head TA, Proteomics (BB607), IIT Bombay. Coordinated course, projects, students and TAs; Best TA recognition '+LINK],
+ ['2021 to 2023','TA, NPTEL MOOC: Introduction to Proteogenomics; contributed to course development '+LINK],
+ ['2022','TA, Digital Health Project (DH307), Koita Centre for Digital Health, IIT Bombay. Mentored 18 B.Tech students '+LINK],
+ ['2020 to 2021','TA, Introduction to Biosciences (BB101), IIT Bombay '+LINK]]));
+set('online',li([['NPTEL','Lecture 1 '+LINK],['NPTEL','Lecture 2 '+LINK],['NPTEL','Lecture 3 '+LINK],['NPTEL','Lecture 4 '+LINK],['NPTEL','Lecture 5 '+LINK]]));
+const M=[
+ ['Student name','2024 to 2026','Project title','Summer intern, Boston Children\'s Hospital'],
+ ['Student name','2024 to 2026','Project title','Summer intern, Boston Children\'s Hospital'],
+ ['Student name','2024 to 2026','Project title','Summer intern, Boston Children\'s Hospital'],
+ ['Team names','2026','Project title','AI Fellowship for Global Young Leaders (MIT/TIS)'],
+ ['25+ students','2019 to 2024','BrainProt platform training','IIT Bombay']];
+set('mentor',M.map(r=>`<tr>${r.map(c=>`<td class="${/name|title/i.test(c)?'todo':''}">${c}</td>`).join('')}</tr>`).join(''));
+const P=[["2026", "<b>Biswas D</b>, Yarrabadi R, Potula K, Liu L, Ghantasala S, Beuvink M, Schott O, Greally S, Steen H, Steen J", "FLEXploDIA: Peptidoform Exploration of Spectral Libraries Enables Protein-Focused dia-PASEF Method Design and Validation.", "bioRxiv (preprint)", "2026", "https://doi.org/10.64898/2026.12.03.770569", "DOI", 0], ["2026", "Kishishita A, Cismoski S, Grant T, Deo R, Prudhvi S, Sue C, Barpanda A, Yu C, Shenoy S, Berman S, Reeves AG, Li H, Liu T, Naik A, <b>Biswas D</b>, Jiao F, He Y, Hancock M, Dalal R, Zalevsky A, Hoopmann MR, Ye CJ, Viner R, Feng F, Mandal K, Moritz RL, Echeverria Riesco I, Sali A, Wells JA, Srivastava S, Huang L, Wiita AP", "Extending structural surfaceomics to identify aberrant conformations of tumor surface proteins as potential immunotherapy targets.", "bioRxiv (preprint)", "2026", "https://pubmed.ncbi.nlm.nih.gov/42239335/", "PubMed", 0], ["2025", "<b>Biswas D</b>, Shenoy SV, Chauhan A, Halder A, Padhye A, Dutta S, Auromahima S, Bavaskar H, Yadav D, Ghosh B, Sasmal S, Kumari N, Kumar TR, Mukherjee AP, Srivastava S", "BrainProt v3.0: An Integrative and Simplified Omics-Based Knowledge-Base About the Human Brain and Its Associated Diseases.", "J Proteome Res", "2025;24(11):5352-5369", "https://pubmed.ncbi.nlm.nih.gov/41002257/", "PubMed", 0], ["2025", "Halder A, Maitra A, Attrish D, Saha A, <b>Biswas D</b>, Dhamija B, Purwar R, Srivastava S", "Molecular Profiling of Belumosudil-Treated IOMM-Lee Meningioma Cells Reveals Repurposing Potential via Enhanced Oxidative Phosphorylation and ROS-Mediated Cell Death.", "J Proteome Res", "2025;24(10):4935-4951", "https://pubmed.ncbi.nlm.nih.gov/40944662/", "PubMed", 0], ["2025", "Shenoy SV, <b>Biswas D</b>, Zalevsky A, Kishishita A, Verma A, Upadhay I, He Y, Sali A, Viner R, Mandal K, Srivastava S, Wiita AP", "AlphaCross-XL: A Seamless Tool for Automated and Proteome-Scale Mapping of Cross-Linked Peptides Onto 3D Protein Structures.", "Mol Cell Proteomics", "2025;24(10):101057", "https://pubmed.ncbi.nlm.nih.gov/40840759/", "PubMed", 1], ["2024", "Greally S, Kumar M, Schlaffner C, van der Heijden H, Lawton ES, <b>Biswas D</b>, Berretta S, Steen H, Steen JA", "Dementia with lewy bodies patients with high tau levels display unique proteome profiles.", "Mol Neurodegener", "2024;19(1):98", "https://pubmed.ncbi.nlm.nih.gov/39696638/", "PubMed", 0], ["2024", "Rajoria S, Kavuru SR, Pyda HS, Bihani S, Borishetty D, <b>Biswas D</b>, Prajapati J, Paladi H, Srivastava S", "CoVProt: Toward a Mass Spectrometry Data Portal for COVID-19 Proteomics Research and Development.", "OMICS", "2024;28(1):24-31", "https://pubmed.ncbi.nlm.nih.gov/38193774/", "PubMed", 0], ["2023", "<b>Biswas D</b>, Halder A, Barpanda A, Ghosh S, Chauhan A, Bhat L, Epari S, Shetty P, Moiyadi A, Ball GR, Srivastava S", "Integrated Meta-Omics Analysis Unveils the Pathways Modulating Tumorigenesis and Proliferation in High-Grade Meningioma.", "Cells", "2023;12(20)", "https://pubmed.ncbi.nlm.nih.gov/37887327/", "PubMed", 0], ["2023", "Halder A, <b>Biswas D</b>, Chauhan A, Saha A, Auromahima S, Yadav D, Nissa MU, Iyer G, Parihari S, Sharma G, Epari S, Shetty P, Moiyadi A, Ball GR, Srivastava S", "A large-scale targeted proteomics of serum and tissue shows the utility of classifying high grade and low grade meningioma tumors.", "Clin Proteomics", "2023;20(1):41", "https://pubmed.ncbi.nlm.nih.gov/37770851/", "PubMed", 1], ["2023", "Sharma G, Pund S, Govindan R, Nissa MU, <b>Biswas D</b>, Middha S, Ganguly K, Anand MP, Banerjee R, Srivastava S", "A Proteomics Investigation of Cigarette Smoke Exposed Wistar Rats Revealed Improved Anti-Inflammatory Effects of the Cysteamine Nanoemulsions Delivered via Inhalation.", "OMICS", "2023;27(8):338-360", "https://pubmed.ncbi.nlm.nih.gov/37581495/", "PubMed", 0], ["2023", "Pai MGJ, <b>Biswas D</b>, Verma A, Srivastava S", "A proteome-level view of brain tumors for a better understanding of novel diagnosis, prognosis, and therapy.", "Expert Rev Proteomics", "2023;20(12):381-395", "https://pubmed.ncbi.nlm.nih.gov/37970632/", "PubMed", 0], ["2023", "Barpanda A, <b>Biswas D</b>, Verma A, Parihari S, Singh A, Kapoor S, Kantharia C, Srivastava S", "Integrative Proteomic and Pharmacological Analysis of Colon Cancer Reveals the Classical Lipogenic Pathway with Prognostic and Therapeutic Opportunities.", "J Proteome Res", "2023;22(3):871-884", "https://pubmed.ncbi.nlm.nih.gov/36731020/", "PubMed", 0], ["2023", "Ghantasala S, Bhat A, Agarwal U, <b>Biswas D</b>, Bhattarai P, Epari S, Moiyadi A, Srivastava S", "Deep proteome investigation of high-grade gliomas reveals heterogeneity driving differential metabolism of 5-aminolevulinic acid.", "Neurooncol Adv", "2023;5(1):vdad065", "https://pubmed.ncbi.nlm.nih.gov/37358939/", "PubMed", 0], ["2023", "Banerjee A, <b>Biswas D</b>, Barpanda A, Halder A, Sibal S, Kattimani R, Shah A, Mahadevan A, Goel A, Srivastava S", "The First Pituitary Proteome Landscape From Matched Anterior and Posterior Lobes for a Better Understanding of the Pituitary Gland.", "Mol Cell Proteomics", "2023;22(1):100478", "https://pubmed.ncbi.nlm.nih.gov/36470533/", "PubMed", 0], ["2023", "<b>Biswas D</b>, Kumari N, Lachén-Montes M, Dutta S, Agrawal I, Samanta D, Shenoy SV, Halder A, Fernández-Irigoyen J, Padhye AR, Santamaría E, Srivastava S", "Deep Phosphoproteome Landscape of Interhemispheric Functionality of Neuroanatomical Regions of the Human Brain.", "J Proteome Res", "2023;22(4):1043-1055", "https://pubmed.ncbi.nlm.nih.gov/36317652/", "PubMed", 0], ["2022", "Mukherjee A, Ghosh S, <b>Biswas D</b>, Rao A, Shetty P, Epari S, Moiyadi A, Srivastava S", "Clinical Proteomics for Meningioma: An Integrated Workflow for Quantitative Proteomics and Biomarker Validation in Formalin-Fixed Paraffin-Embedded Tissue Samples.", "OMICS", "2022;26(9):512-520", "https://pubmed.ncbi.nlm.nih.gov/36036964/", "PubMed", 0], ["2021", "<b>Biswas D</b>, Shenoy SV, Chetanya C, Lachén-Montes M, Barpanda A, Athithyan AP, Ghosh S, Ausín K, Zelaya MV, Fernández-Irigoyen J, Manna A, Roy S, Talukdar A, Ball GR, Santamaría E, Srivastava S", "Deciphering the Interregional and Interhemisphere Proteome of the Human Brain in the Context of the Human Proteome Project.", "J Proteome Res", "2021;20(12):5280-5293", "https://pubmed.ncbi.nlm.nih.gov/34714085/", "PubMed", 0], ["2021", "Halder A, Verma A, <b>Biswas D</b>, Srivastava S", "Recent advances in mass-spectrometry based proteomics software, tools and databases.", "Drug Discov Today Technol", "2021;39:69-79", "https://pubmed.ncbi.nlm.nih.gov/34906327/", "PubMed", 0], ["2021", "Mukherjee S, <b>Biswas D</b>, Epari S, Shetty P, Moiyadi A, Ball GR, Srivastava S", "Comprehensive proteomic analysis reveals distinct functional modules associated with skull base and supratentorial meningiomas and perturbations in collagen pathway components.", "J Proteomics", "2021;246:104303", "https://pubmed.ncbi.nlm.nih.gov/34174477/", "PubMed", 0], ["2021", "Ghantasala S, Pai MGJ, <b>Biswas D</b>, Gahoi N, Mukherjee S, Kp M, Nissa MU, Srivastava A, Epari S, Shetty P, Moiyadi A, Srivastava S", "Multiple Reaction Monitoring-Based Targeted Assays for the Validation of Protein Biomarkers in Brain Tumors.", "Front Oncol", "2021;11:548243", "https://pubmed.ncbi.nlm.nih.gov/34055594/", "PubMed", 0], ["2021", "Suvarna K, <b>Biswas D</b>, Pai MGJ, Acharjee A, Bankar R, Palanivel V, Salkar A, Verma A, Mukherjee A, Choudhury M, Ghantasala S, Ghosh S, Singh A, Banerjee A, Badaya A, Bihani S, Loya G, Mantri K, Burli A, Roy J, Srivastava A, Agrawal S, Shrivastav O, Shastri J, Srivastava S", "Proteomics and Machine Learning Approaches Reveal a Set of Prognostic Markers for COVID-19 Severity With Drug Repurposing Potential.", "Front Physiol", "2021;12:652799", "https://pubmed.ncbi.nlm.nih.gov/33995121/", "PubMed", 1], ["2021", "Bankar R, Suvarna K, Ghantasala S, Banerjee A, <b>Biswas D</b>, Choudhury M, Palanivel V, Salkar A, Verma A, Singh A, Mukherjee A, Pai MGJ, Roy J, Srivastava A, Badaya A, Agrawal S, Shrivastav O, Shastri J, Srivastava S", "Proteomic investigation reveals dominant alterations of neutrophil degranulation and mRNA translation pathways in patients with COVID-19.", "iScience", "2021;24(3):102135", "https://pubmed.ncbi.nlm.nih.gov/33558857/", "PubMed", 0], ["2021", "Kp M, Kumar A, <b>Biswas D</b>, Moiyadi A, Shetty P, Gupta T, Epari S, Shirsat N, Srivastava S", "The proteomic analysis shows enrichment of RNA surveillance pathways in adult SHH and extensive metabolic reprogramming in Group 3 medulloblastomas.", "Brain Tumor Pathol", "2021;38(2):96-108", "https://pubmed.ncbi.nlm.nih.gov/33438046/", "PubMed", 0], ["2020", "Kumar V, Ray S, Aggarwal S, <b>Biswas D</b>, Jadhav M, Yadav R, Sabnis SV, Banerjee S, Talukdar A, Kochar SK, Shetty S, Sehgal K, Patankar S, Srivastava S", "Multiplexed quantitative proteomics provides mechanistic cues for malaria severity and complexity.", "Commun Biol", "2020;3(1):683", "https://pubmed.ncbi.nlm.nih.gov/33204009/", "PubMed", 0], ["2020", "Mukherjee S, <b>Biswas D</b>, Gadre R, Jain P, Syed N, Stylianou J, Zeng Q, Mahadevan A, Epari S, Shetty P, Moiyadi A, Roy Ball G, Srivastava S", "Comprehending Meningioma Signaling Cascades Using Multipronged Proteomics Approaches & Targeted Validation of Potential Markers.", "Front Oncol", "2020;10:1600", "https://pubmed.ncbi.nlm.nih.gov/32974197/", "PubMed", 0]];
+set('pubs',[...new Set(P.map(x=>x[0]))].map(y=>`<li class="yrh"><h3>${y}</h3><ul class="pubs">${P.filter(x=>x[0]===y).map(([_,a,t,j,v,u,lab,sh])=>`<li>${a}. <span class="t">${t}</span> <span class="j">${j}</span> ${v}. <a href="${u}">${lab}</a>${sh?' (shared first)':''}</li>`).join('')}</ul></li>`).join('')+`<li class="yrh"><h3>Abstracts</h3><ul class="pubs"><li>Halder A, <b>Biswas D</b>, Srivastava S. <span class="t">Omics-Based Drug Repurposing Approach: Integrated Omics Analysis Unveils the Efficacy of FDA-Approved Drug Belumosudil for Treatment of High-Grade Meningiomas.</span> <span class="j">Indian Journal of Medical and Paediatric Oncology</span>.</li></ul></li>`);
+const C='assets/certificates/';
+const R=[['Frontiers in Bioinformatics','2026','frontiers-bioinformatics-2026.pdf'],['Frontiers in Neurology','2026','frontiers-neurology-2026.pdf'],['Nature','2025',''],['Nature Aging','2025',''],['Scientific Reports','2025','scientific-reports-2025.pdf'],['Molecular Neurobiology','2025','molecular-neurobiology-2025.pdf'],['Journal of Neuroinflammation','2025','j-neuroinflammation-2025.pdf'],['Nutrition &amp; Metabolism','2025','nutrition-metabolism-2025.pdf'],['Frontiers in Oncology','2025','frontiers-oncology-2025.pdf'],['Neurosurgical Review','2025','neurosurgical-review-2025.pdf'],['Neurosurgical Review','2024','neurosurgical-review-2024.pdf'],['Nature Communications','','']];
+set('rev',R.map(([j,y,f])=>`<tr><td>${j}</td><td>${y}</td><td>${f?`<a href="${C+f}">View PDF</a>`:'<span class="small">ORCID record</span>'}</td></tr>`).join(''));
+set('talks',li([
+ ['2026','ASMS 2026, San Diego, USA (presenter)'],
+ ['2025','Advances in Proteomics Technologies, Mumbai (invited speaker)'],
+ ['2023','Cell Symposia: Neurometabolism in Health and Disease, Singapore (presenter)'],
+ ['2023','Translational Research in Medicine, India (speaker)'],
+ ['2022','HUPO 2022 World Congress, Mexico (presenter)']]));
+const SL=['ASMS 2026, San Diego','Steen Lab, Boston Children\'s Hospital','BrainProt launch, IIT Bombay','HUPO 2022, Mexico'];
+set('track',SL.map((c,i)=>`<figure class="slide"><div class="ph">Highlight photo ${i+1}</div><figcaption>${c}</figcaption></figure>`).join(''));
+set('dots',SL.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join(''));
+set('gal',fig([['Cell Symposia 2023, Singapore','Photo'],['Teaching at IIT Bombay','Photo'],['BrainProt training workshop','Photo'],['Advances in Proteomics 2025, Mumbai','Photo'],['Lab team','Photo'],['Award ceremony','Photo']]));
+const tr=document.getElementById('track');let cur=0;
+const go=i=>{cur=(i+SL.length)%SL.length;tr.scrollTo({left:cur*tr.clientWidth,behavior:'smooth'})};
+tr.addEventListener('scroll',()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);if(i!==cur)cur=i;document.querySelectorAll('#dots i').forEach((d,k)=>d.classList.toggle('on',k===cur))});
+document.getElementById('prev').addEventListener('click',()=>go(cur-1));
+document.getElementById('next').addEventListener('click',()=>go(cur+1));
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(location.hash==='#gallery')go(cur+1)},5000);
+const tabs=['home','research','teaching','publications','gallery'];
+function show(){const h=location.hash.slice(1);const t=tabs.includes(h)?h:'home';
+ tabs.forEach(x=>{document.getElementById('p-'+x).classList.toggle('on',x===t)});
+ document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ window.scrollTo(0,0);}
+window.addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
