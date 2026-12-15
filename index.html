@@ -112,11 +112,10 @@ footer .fl a{display:inline-block;margin:0 14px 6px 0}
 </style>
 </head>
 <body>
-<div class="note">Preview only, not published. Dashed grey boxes mark photos, logos and links still to come.</div>
 <header><div class="wrap">
   <a class="brand" href="#home">Deeptarup Biswas, Ph.D.</a>
   <nav id="nav">
-    <a href="#home">Home</a><a href="#research">Research</a><a href="#teaching">Teaching</a><a href="#publications">Publications</a><a href="#gallery">Gallery</a>
+    <a href="#home">Home</a><a href="#research">Research</a><!-- Teaching tab hidden for now; to restore, add back: <a href="#teaching">Teaching</a> and 'teaching' in tabs below --><a href="#publications">Publications</a><a href="#gallery">Gallery</a>
   </nav>
 </div></header>
 
@@ -186,7 +185,7 @@ footer .fl a{display:inline-block;margin:0 14px 6px 0}
   </div></div>
 </section>
 
-<section class="page" id="p-teaching">
+<section class="page" id="p-teaching" hidden>
   <div class="band"><div class="wrap">
     <h1>Teaching and mentorship</h1>
     <p class="lead" style="max-width:72ch;font-size:1.08rem">Teaching is where my research comes alive. I have taught across every level, from Ph.D. scholars and M.Tech students to B.Tech classrooms full of engineers who had never thought of biology as their field. My aim in every class is to show these students how their skills in coding, data and instrumentation can decode the brain, diagnose disease and transform healthcare. That commitment does not stop at the campus gate. I have taken proteomics, brain science and data-driven medicine to colleges, school students and the public through NPTEL, workshops, Techfest and outreach, so that each learner leaves curious enough to explore further. I am eager to bring the same energy to building interdisciplinary courses, hands-on labs and a new generation of engineer-biologists.</p>
@@ -260,7 +259,7 @@ footer .fl a{display:inline-block;margin:0 14px 6px 0}
 const set=(id,h)=>{document.getElementById(id).innerHTML=h};
 const li=(a)=>a.map(([y,t])=>`<li><span class="yr">${y}</span> ${t}</li>`).join('');
 const pts=(a)=>a.map(t=>`<li>${t}</li>`).join('');
-set('kw',pts(['Single-cell proteomics','Clinical proteomics','Targeted peptide assays (P³)','Mass spectrometry','Biomarker discovery','Neurodegeneration','Brain tumors','Multi-omics integration','Big data analytics','Python and R','Bioinformatics pipelines','Machine learning']));
+set('kw',pts(['Single-cell proteomics','Clinical proteomics','Mass spectrometry','Biomarker discovery','Neurodegeneration','Brain tumors','Multi-omics integration','Big Data Analysis','Bioinformatics pipelines','Machine learning']));
 set('ms',li([
  ['2024 to now','Bruker timsTOF Ultra / Ultra2, Steen MS Facility, Boston'],
  ['2021 to 2022','Thermo TSQ Altis and Orbitrap Fusion, IIT Bombay'],
@@ -284,21 +283,21 @@ set('awards',li([
  ['2023','Inter-IIT Scientific Conclave, first position (Gold Medal)'],
  ['2023','Institute of Eminence Travel Grant'],
  ['2022','DST-SERB International Travel Grant'],
- ['2021','Certificate of Appreciation for exceptional contributions in the fight against COVID-19, IIT Bombay <a href="assets/certificates/iitb-covid19-appreciation-2021.pdf">Certificate</a>'],
+ ['2021','Certificate of Appreciation for exceptional contributions in the fight against COVID-19, IIT Bombay'],
  ['2018','Qualified National Eligibility Test for Assistant Professorship']]));
 const A=(n,u)=>`<a href="${u}">${n}</a>`;
 const T=[
  ['Apr 2024 to now','Postdoctoral Research Fellow','Boston Children\'s Hospital, Harvard Medical School · Steen Lab',
-  ['Established a single-cell proteomics pipeline (FLEXICell pipeline)','NextGen Accelerator Grant, 2025','Developing FLEXI assays for high-throughput grade stratification in Alzheimer\'s and Parkinson\'s disease'],
+  ['Established a single-cell proteomics pipeline (FLEXICell pipeline)','Received NextGen Accelerator Grant, 2025','Developing FLEXI assays for high-throughput grade stratification in Alzheimer\'s and Parkinson\'s disease'],
   'PI: '+A('Prof. Judith Steen','https://brain.harvard.edu/?people=judith-steen'),1],
  ['Nov 2023 to Feb 2024','Postdoctoral Researcher','IIT Bombay · Proteomics Lab',
-  ['Developed AlphaCross-XL for cross-linking mass spectrometry'],
+  ['Developed AlphaCross-XL software for cross-linking mass spectrometry'],
   'PI: '+A('Prof. Sanjeeva Srivastava','https://www.bio.iitb.ac.in/faculty/srivastava-s/'),0],
  ['2019 to 2024','Ph.D., Biosciences and Bioengineering','IIT Bombay · CSIR-UGC Fellow',
   ['Coursework CGPA 9.0/10','Best Ph.D. Thesis Award, 2024','Thesis: peptide assay development and large-scale integrated omics analysis of meningioma'],
   'PI: '+A('Prof. Sanjeeva Srivastava','https://www.bio.iitb.ac.in/faculty/srivastava-s/')+'<br>Co-PI: '+A('Dr. Aliasgar Moiyadi','https://actrec.gov.in/dr-aliasgar-moiyadi')+'<br>External supervisor: '+A('Prof. Graham Ball','https://scholar.google.com/citations?user=iK-480YAAAAJ&hl=en')+'<br>Research progress committee: '+A('Prof. Rahul Purwar','https://www.bio.iitb.ac.in/faculty/purwar-r/')+', '+A('Prof. Prasenjit Bhaumik','https://www.bio.iitb.ac.in/faculty/bhaumik-p/'),0],
  ['2017 to 2018','PG Diploma, Advanced Life Sciences Technologies','SRM-DBT Platform, Chennai',
-  ['First class with distinction, CGPA 8.8/10, Rank 1','Project: protein and metabolite biomarkers for UPJO patients'],
+  ['First class with distinction, CGPA 8.8/10, Rank 1','Project: Identification of protein and metabolite biomarkers for UPJO patients'],
   'PI: '+A('Prof. M. Vairamani','https://fellows.ias.ac.in/profile/v/FL2000026'),0],
  ['2015 to 2017','M.Sc. Biotechnology','Pondicherry University',
   ['First class with distinction, CGPA 9.3/10'],'',0]];
@@ -421,7 +420,7 @@ tr.addEventListener('scroll',()=>{const i=Math.round(tr.scrollLeft/tr.clientWidt
 document.getElementById('prev').addEventListener('click',()=>go(cur-1));
 document.getElementById('next').addEventListener('click',()=>go(cur+1));
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(location.hash==='#gallery'&&lb.hidden)go(cur+1)},5000);
-const tabs=['home','research','teaching','publications','gallery'];
+const tabs=['home','research','publications','gallery'];
 function show(){const h=location.hash.slice(1);const t=tabs.includes(h)?h:'home';
  tabs.forEach(x=>{document.getElementById('p-'+x).classList.toggle('on',x===t)});
  document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
